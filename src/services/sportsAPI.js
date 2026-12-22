@@ -1,5 +1,8 @@
 // src/services/sportsAPI.js
-const API_BASE_URL = "https://www.thesportsdb.com/api/v1/json/3";
+// TheSportsDB switched off the old free key "3". "123" is its current free key;
+// a premium key can be set with REACT_APP_SPORTSDB_KEY at build time.
+const API_KEY = process.env.REACT_APP_SPORTSDB_KEY || "123";
+const API_BASE_URL = `https://www.thesportsdb.com/api/v1/json/${API_KEY}`;
 
 // Search for a player by name
 export const searchPlayerByName = async (name) => {
@@ -8,12 +11,12 @@ export const searchPlayerByName = async (name) => {
     const response = await fetch(
       `${API_BASE_URL}/searchplayers.php?p=${encodeURIComponent(name)}`
     );
+    if (!response.ok) throw new Error(`Player search failed (${response.status})`);
     const data = await response.json();
-    console.log("Search results:", data);
     return data.player || [];
   } catch (error) {
     console.error("Error fetching players:", error);
-    return [];
+    throw error; // let the page say the search failed instead of "No players found"
   }
 };
 
