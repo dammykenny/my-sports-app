@@ -1,13 +1,13 @@
 {
   "files": {
     "main.css": "/my-sports-app/static/css/main.a3e251c2.css",
-    "main.js": "/my-sports-app/static/js/main.911f32fa.js",
+    "main.js": "/my-sports-app/static/js/main.5c67fff9.js",
     "index.html": "/my-sports-app/index.html",
     "main.a3e251c2.css.map": "/my-sports-app/static/css/main.a3e251c2.css.map",
-    "main.911f32fa.js.map": "/my-sports-app/static/js/main.911f32fa.js.map"
+    "main.5c67fff9.js.map": "/my-sports-app/static/js/main.5c67fff9.js.map"
   },
   "entrypoints": [
     "static/css/main.a3e251c2.css",
-    "static/js/main.911f32fa.js"
+    "static/js/main.5c67fff9.js"
   ]
 }
